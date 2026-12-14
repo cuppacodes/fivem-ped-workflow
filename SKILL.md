@@ -18,6 +18,9 @@ else `blender`). This skill is the GTA port: cut and bake that master onto freem
 Shared GTA facts (Sollumz export, gen9, Alchemist, texture names): `blender` skill, `references/gta5-sollumz.md`.
 Test in game with `fivem-local-harness`. Custom reusable meshes go in a parts library, not inside one resource.
 
+Before you hand back or call a ped or clothing change done, run the `stop-check` skill (if installed): fix every
+purple, invisible or T-pose result you saw, or list it as open with a reason and who decides.
+
 ## Two pipelines
 
 | | Freemode clothes | Addon ped |
