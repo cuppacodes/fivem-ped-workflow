@@ -13,7 +13,10 @@ new name with its own `peds.meta`.
 a structure. Keep Rockstar dumps and other people's meshes out of repos.
 
 A character you will also use in VRChat or Blender is authored as a **master** first (`fursona` skill if installed,
-else `blender`). This skill is the GTA port: cut and bake that master onto freemode slots or onto a donor ped.
+else `blender`). Organic masters use Skin / Metaball / Voxel Remesh (`blender` skill, `references/characters.md`), not
+sphere-cone boolean soup. Kemono / fursuit construction (turnaround empties, sockets, follow-me cups, metaball **body**
+only) lives there. This skill is the GTA port: cut and bake that master onto freemode slots or onto a donor ped.
+Digitigrade costume feet will not match freemode `feet` — port last.
 
 Shared GTA facts (Sollumz export, gen9, Alchemist, texture names): `blender` skill, `references/gta5-sollumz.md`.
 Test in game with `fivem-local-harness`. Custom reusable meshes go in a parts library, not inside one resource.
@@ -205,7 +208,8 @@ Copy clip sets from a donor of the same kind. A human clip set on a dog T-poses.
 
 1. Agree the character in stills (`fursona` skill). No GTA files yet.
 2. Master: humanoid armature, extra bones for tail / ears / jaw, shape keys on the head, two meshes if the head
-   comes off. Plantigrade feet unless the project is VR-only digitigrade.
+   comes off. Plantigrade on freemode `feet` unless the master is locked digitigrade — then FiveM last, and `feet`
+   will not match the hock.
 3. Bake a few head shapes to `berd` drawables and a few tail poses into `lowr` (or cloth on one tail).
 4. Cut the body to `jbib` / `uppr` / `lowr` / `feet`. Skin to freemode bones. `_u` if fur covers skin.
 5. Pack, convert gen9, one in-game test of the head first, then the body.
