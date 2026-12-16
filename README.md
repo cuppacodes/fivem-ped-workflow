@@ -23,6 +23,7 @@ These skills point at each other by name; install the ones you need:
 - [fivem-prop-workflow](https://github.com/cuppacodes/fivem-prop-workflow)
 - [fivem-vehicle-workflow](https://github.com/cuppacodes/fivem-vehicle-workflow)
 - [fivem-mlo-workflow](https://github.com/cuppacodes/fivem-mlo-workflow)
+- [fivem-weapon-workflow](https://github.com/cuppacodes/fivem-weapon-workflow)
 - [fivem-local-harness](https://github.com/cuppacodes/fivem-local-harness)
 
 A full character (fursona, VRChat, master rig) is authored outside GTA, then ported with this skill. Rockstar's way
