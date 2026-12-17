@@ -24,7 +24,7 @@ Test in game with `fivem-local-harness`. Custom reusable meshes go in a parts li
 Before you hand back or call a ped or clothing change done, run the `stop-check` skill (if installed): fix every
 purple, invisible or T-pose result you saw, or list it as open with a reason and who decides.
 
-**Texture cap (user rule, every asset): no texture you ship is larger than 1024x1024.** Get sharpness from a densely packed atlas (pack by part shape, share mirrored halves, leave no empty space), never from a bigger file.
+**Texture sizes: game defaults.** Use the size vanilla uses for the same kind of asset (check a vanilla one first); no cap of our own.
 
 ## Two pipelines
 
@@ -170,7 +170,7 @@ SetPedCollectionPropIndex(ped, 0, 'my_clothes', 0, 0, true)
 
 - Caret clothing needs `subdir_file_mapping`. Legacy grants it free at `sv_maxclients` 10 or below. Bigger servers
   need it on the Cfx key (Element Club). Enhanced needs a subscribed key; the 10-slot exception does not apply.
-- FiveM warns above 16 MiB per streamed file. Tools flag 48 MiB as oversized. Clothes stay at 1024 px or under.
+- FiveM warns above 16 MiB per streamed file. Tools flag 48 MiB as oversized. Clothes use the sizes vanilla clothes use.
 - Enhanced (Nov 2026 patch): about 256 clothing slots. Convert `.ydd` / `.ytd` / `.yft` with Alchemist. Copy `.ymt`
   and `.meta` unchanged. `stream_enhanced/` must be **complete**; when it exists, Enhanced ignores `stream/`.
 - Each new `.ymt` (including creaturemetadata) wants one `increase_pool_size` on `MapDataStore` and `MetaDataStore`
