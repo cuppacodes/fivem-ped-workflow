@@ -19,10 +19,11 @@ only) lives there. This skill is the GTA port: cut and bake that master onto fre
 Digitigrade costume feet will not match freemode `feet` — port last.
 
 Shared GTA facts (Sollumz export, gen9, Alchemist, texture names): `blender` skill, `references/gta5-sollumz.md`.
-Test in game with `fivem-local-harness`. Custom reusable meshes go in a parts library, not inside one resource.
+Test in game with `fivem-local-harness`. Put custom reusable meshes in the [parts library](../parts-library/SKILL.md).
 
-Before you hand back or call a ped or clothing change done, run the `stop-check` skill (if installed): fix every
-purple, invisible or T-pose result you saw, or list it as open with a reason and who decides.
+Before handback, record the cold-join result and screenshot paths. Remove test resources and close the game.
+Run [review-gate](../review-gate/SKILL.md) and record its checks and render paths for the reviewer named by
+AGENTS.md. Run [stop-check](../stop-check/SKILL.md) and resolve or record any purple, invisible or T-pose result.
 
 **Texture sizes: game defaults.** Use the size vanilla uses for the same kind of asset (check a vanilla one first); no cap of our own.
 
@@ -232,6 +233,6 @@ local vanilla dump.
 | Client crash on join (Enhanced) | Pool sizes, or `stream_enhanced` incomplete |
 | First person inside the head | No FP alternate / hide flag on a closed helmet |
 | Tail sticks out rigid | No `.yld`, or tail not in the `CLOTH` group |
-| File size warning | ytd too big. Shrink or split |
+| File size warning | YTD too big. Deduplicate textures or split the dictionary first. Match any resized texture to a vanilla asset of the same kind. |
 
 Limits and naming checks: [references/packaging.md](references/packaging.md).
