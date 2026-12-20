@@ -19,11 +19,11 @@ only) lives there. This skill is the GTA port: cut and bake that master onto fre
 Digitigrade costume feet will not match freemode `feet` — port last.
 
 Shared GTA facts (Sollumz export, gen9, Alchemist, texture names): `blender` skill, `references/gta5-sollumz.md`.
-Test in game with `fivem-local-harness`. Put custom reusable meshes in the [parts library](../parts-library/SKILL.md).
+Test in game with `fivem-local-harness`. Use the `asset-library` skill (if installed) to find where to keep custom reusable meshes.
 
 Before handback, record the cold-join result and screenshot paths. Remove test resources and close the game.
-Run [review-gate](../review-gate/SKILL.md) and record its checks and render paths for the reviewer named by
-AGENTS.md. Run [stop-check](../stop-check/SKILL.md) and resolve or record any purple, invisible or T-pose result.
+Run `review-gate` (if installed) and record its checks and render paths for the reviewer named by
+AGENTS.md. Run `stop-check` (if installed) and resolve or record any purple, invisible or T-pose result.
 
 **Texture sizes: game defaults.** Use the size vanilla uses for the same kind of asset (check a vanilla one first); no cap of our own.
 
