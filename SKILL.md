@@ -52,7 +52,9 @@ vanilla item of the same slot (a `jbib`, a `berd` mask, a `feet`) and copy its L
 specular setup.
 
 GTA V already ships a fox mascot ped, `ig_furry` (Drug Wars / `mpchristmas3`). Dump that locally to see how Rockstar
-builds a full-body mascot. Do not commit the dump.
+builds a full-body mascot. Do not commit the dump. Measured on Enhanced, all seven drawables together: high 14,970
+triangles (`ped.sps`), medium 5,511 and low 1,517 (`ped_default.sps`), 128 bones; diffuse and normal 512, specular 256 on
+head, `uppr` and `lowr`, 4 elsewhere.
 
 ## Streamed vs non-streamed
 
@@ -198,9 +200,12 @@ Copy clip sets from a donor of the same kind. A human clip set on a dog T-poses.
 
 ## Sollumz and shaders
 
-- Clothing ydd: import with the matching ped `.yft.xml` in the same folder, **Import External Skeleton**.
-- Export CodeWalker XML, then `mapscan xml2bin` (or CodeWalker) to gen8, then Alchemist to gen9. Sollumz 2.8+ can
-  write gen8/gen9 binaries directly; still verify.
+- Clothing ydd: import with the matching ped `.yft` (or `.yft.xml`) in the same folder and the add-on preference
+  **Import External Skeleton** on Auto. In a script: `preferences.import_settings.dwd_import_external_skeleton =
+  "FROM_DIR"`.
+- Sollumz 2.8+ writes the binaries itself: `sollumz.export_assets` and `export_ytd` with `target_formats={"NATIVE"}` and
+  `target_versions={"GEN9"}` (or `"GEN8"`). Re-import the result and check drawables, shaders and vertex groups. The
+  older route still works: CodeWalker XML, `mapscan xml2bin` to gen8, Alchemist to gen9.
 - Ped YFTs (ragdoll) are unsupported. Cloth YFTs (props) are a different path.
 - Painted fur: `ped.sps` / `ped_default.sps`. Layered shells: `ped_fur`. Hair: `ped_hair_spiked` or
   `ped_hair_cutout_alpha` — diffuse **red** is a tint-ramp coordinate, alpha cuts out at 128. Do not multiply a
@@ -214,7 +219,9 @@ Copy clip sets from a donor of the same kind. A human clip set on a dog T-poses.
    comes off. Plantigrade on freemode `feet` unless the master is locked digitigrade — then FiveM last, and `feet`
    will not match the hock.
 3. Bake a few head shapes to `berd` drawables and a few tail poses into `lowr` (or cloth on one tail).
-4. Cut the body to `jbib` / `uppr` / `lowr` / `feet`. Skin to freemode bones. `_u` if fur covers skin.
+4. Cut the body to `jbib` / `uppr` / `lowr` / `feet`. Skin to freemode bones. `_u` if fur covers skin. Vertices on a
+   shared cut line need the same position **and the same weights** in both parts, or the join opens as soon as it bends:
+   pose walk, reach and sit before export.
 5. Pack, convert gen9, one in-game test of the head first, then the body.
 
 Do not ship a GTA VI mesh, a Workshop port, or a paid base. Visual inspiration is stills. Construction study is a
